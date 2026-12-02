@@ -1,0 +1,4 @@
+﻿Student ID,Name,Email,Course,Batch,Attendance Date,Attendance Status
+CIQ-1001,Arun Kumar,arun.student@example.com,MERN Stack Development,Weekend Batch,2026-12-01,Present
+CIQ-1002,Meera Nair,meera.student@example.com,Data Science,Weekday Batch,2026-12-01,Late
+CIQ-1003,Rahul Das,rahul.student@example.com,Software Testing,Weekend Batch,2026-12-01,Absent
