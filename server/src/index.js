@@ -7,7 +7,7 @@ import assignmentRoutes from './routes/assignments.js';
 import interviewRoutes from './routes/interviews.js';
 import reportRoutes from './routes/reports.js';
 import managementRoutes from './routes/management.js';
-import adminAuthRoutes from"./routes/adminAuth"
+import adminAuthRoutes from"./routes/adminAuth.cjs"
 const app=express();const allowed=(process.env.CLIENT_ORIGIN||'http://localhost:5173').split(',').map(x=>x.trim());
 
 
