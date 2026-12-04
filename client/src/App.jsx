@@ -35,7 +35,7 @@ function AdminRegisterPage({user,onAuth}){
       {!isAdmin&&<input type="password" placeholder="Admin setup key" value={form.setupKey} onChange={set('setupKey')} required autoComplete="off"/>}
       {error&&<div className="error">{error}</div>}
       {success&&<div className="notice">{success}</div>}
-      <button className="primary" disabled={busy}>{busy?'Please wait…':'Register admin'}</button>
+     
       <div className="authSwitch">{isAdmin?<Link to="/">Back to dashboard</Link>:<>Already have an account? <Link to="/login">Sign in</Link></>}</div>
     </form>
   </div>}
