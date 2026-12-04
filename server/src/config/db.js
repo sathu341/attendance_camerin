@@ -11,4 +11,8 @@ CREATE TABLE IF NOT EXISTS attendance(id UUID PRIMARY KEY DEFAULT gen_random_uui
 CREATE TABLE IF NOT EXISTS assignment_marks(id UUID PRIMARY KEY DEFAULT gen_random_uuid(),student_id UUID NOT NULL REFERENCES students(id) ON DELETE CASCADE,assignment_id UUID NOT NULL REFERENCES assignments(id) ON DELETE CASCADE,marks NUMERIC NOT NULL,feedback TEXT DEFAULT '',graded_by UUID REFERENCES users(id) ON DELETE SET NULL,created_at TIMESTAMPTZ DEFAULT NOW(),updated_at TIMESTAMPTZ DEFAULT NOW(),UNIQUE(student_id,assignment_id));
 CREATE TABLE IF NOT EXISTS interviews(id UUID PRIMARY KEY DEFAULT gen_random_uuid(),student_id UUID NOT NULL REFERENCES students(id) ON DELETE CASCADE,course TEXT,phase TEXT NOT NULL,question TEXT NOT NULL,answer TEXT DEFAULT '',score INTEGER,feedback TEXT DEFAULT '',strengths JSONB DEFAULT '[]',improvements JSONB DEFAULT '[]',mode TEXT DEFAULT 'text',created_at TIMESTAMPTZ DEFAULT NOW(),updated_at TIMESTAMPTZ DEFAULT NOW());
 CREATE INDEX IF NOT EXISTS attendance_student_date_idx ON attendance(student_id,date DESC);
+CREATE TABLE IF NOT EXISTS courses(id UUID PRIMARY KEY DEFAULT gen_random_uuid(),name TEXT UNIQUE NOT NULL,active BOOLEAN DEFAULT TRUE,created_by UUID REFERENCES users(id) ON DELETE SET NULL,created_at TIMESTAMPTZ DEFAULT NOW());
+ALTER TABLE students ADD COLUMN IF NOT EXISTS created_by UUID REFERENCES users(id) ON DELETE SET NULL;
+CREATE INDEX IF NOT EXISTS students_created_by_idx ON students(created_by);
+INSERT INTO courses(name) SELECT course FROM batches WHERE course IS NOT NULL AND course NOT IN ('','Unassigned') UNION SELECT course FROM students WHERE course NOT IN ('','Unassigned') ON CONFLICT(name) DO NOTHING;
 `);console.log('PostgreSQL connected and schema is ready.');}
