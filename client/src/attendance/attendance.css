@@ -1,0 +1,43 @@
+.attFilters{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0 16px}
+.attFilters label{display:flex;flex-direction:column;gap:5px;font-size:11px;font-weight:700;color:#454a60;min-width:180px}
+.attFilters input,.attFilters select{padding:10px;border:1px solid #dfe1eb;border-radius:8px;font:inherit;font-weight:400;background:#fff}
+.attAlert{padding:11px 14px;border-radius:8px;font-size:12px;margin:0 0 14px}
+.attAlert.error{background:#fde5e5;color:#b42318;border:1px solid #f5c2c0}
+.attAlert.success{background:#dff4e7;color:#176b43;border:1px solid #b9e3c9}
+.attAlert.info{background:#e8f0fe;color:#1d4ba8;border:1px solid #c5d6f7}
+.attEmpty{text-align:center;color:#777;padding:38px 10px;font-size:13px;margin:0}
+.attSpinner{display:inline-block;width:14px;height:14px;border:2px solid #dfe1eb;border-top-color:#554bc5;border-radius:50%;animation:attSpin .7s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes attSpin{to{transform:rotate(360deg)}}
+.attBar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.attSummary{display:flex;gap:8px;flex-wrap:wrap;font-size:12px}
+.attSummary span{padding:5px 10px;border-radius:20px;font-weight:600}
+.attSummary .present{background:#14532d;color:#fff}.attSummary .absent{background:#fde5e5;color:#b42318}
+.attSummary .leave{background:#e3eefc;color:#1d4ba8}.attSummary .late{background:#fff0d4;color:#926000}
+.attQuick{display:flex;gap:8px;flex-wrap:wrap}
+.attTableWrap{overflow-x:auto;border:1px solid #e4e6ee;border-radius:10px}
+.attTable{width:100%;border-collapse:collapse;min-width:640px}
+.attTable th{text-align:left;font-size:11px;padding:10px;background:#f7f8fb;border-bottom:1px solid #e4e6ee}
+.attTable td{padding:8px 10px;border-bottom:1px solid #eef0f5;font-size:12px;vertical-align:middle}
+.attRow.absent{background:#fff1f1}.attRow.late{background:#fff8e1}.attRow.leave{background:#eef4ff}
+.attName small{display:block;color:#888;font-size:10px}
+.attRadio label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.attRadio input{width:16px;height:16px;cursor:pointer;accent-color:#554bc5}
+.attRadio.present input{accent-color:#14532d}.attRadio.absent input{accent-color:#b42318}.attRadio.late input{accent-color:#b7791f}.attRadio.leave input{accent-color:#1d4ba8}
+.attRadioText{display:none}
+.attNotes input{width:100%;min-width:140px;padding:8px;border:1px solid #dfe1eb;border-radius:6px;font:inherit;background:#fff}
+.attFooter{display:flex;justify-content:flex-end;align-items:center;gap:14px;margin-top:16px}
+.attDirty{font-size:11px;color:#926000}
+.attSubmit{padding:11px 22px;border-radius:8px;cursor:pointer}
+.attSubmit:disabled{opacity:.6;cursor:not-allowed}
+@media(max-width:700px){
+  .attFilters label{flex:1 1 100%}
+  .attTableWrap{border:0;overflow:visible}
+  .attTable{min-width:0}.attTable,.attTable tbody{display:block}.attTable thead{display:none}
+  .attRow{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px;margin-bottom:10px;border:1px solid #e4e6ee;border-radius:10px;background:#fff}
+  .attTable td{display:block;padding:0;border:0}
+  .attIdx{display:none}.attName,.attNotes{grid-column:1/-1}
+  .attRadio label{justify-content:center;padding:10px;border:1px solid #dfe1eb;border-radius:8px;background:#fff}
+  .attRadio label:has(input:checked){border-color:#554bc5;box-shadow:inset 0 0 0 1px #554bc5;font-weight:700}
+  .attRadio input{display:none}.attRadioText{display:inline;font-size:12px}
+  .attFooter{position:sticky;bottom:0;background:#fff;padding:10px 0}.attSubmit{flex:1}
+}
